@@ -1,14 +1,12 @@
-<!-- VUK - Marketing & Propaganda - Longpage -->
+<a class="skip-link" href="#/" (click)="skipToContent($event, main)">Pular para o conteúdo</a>
 
-<!-- Navbar fixa -->
 <app-navbar />
 
-<!-- Seções do longpage -->
-<app-hero />
-<app-stats />
-<app-services />
-<app-videos />
-<app-portfolio />
-<app-contact />
+<main #main id="conteudo" tabindex="-1">
+  <router-outlet />
+  <app-contact />
+</main>
 
-<router-outlet />
+<app-footer />
+
+<app-whatsapp-float />

@@ -1,6 +1,13 @@
 # Dependencies
 node_modules/
-package-lock.json
+
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
 
 # IDE
 .idea/
@@ -14,15 +21,19 @@ frontend/node_modules/
 frontend/dist/
 frontend/.angular/
 frontend/.cache/
+frontend/coverage/
 frontend/npm-debug.log*
 frontend/yarn-debug.log*
 frontend/yarn-error.log*
+
+# CSS gerado a partir do SCSS pelo editor
+frontend/src/**/*.css
+frontend/src/**/*.css.map
 
 # Backend
 backend/node_modules/
 backend/dist/
 backend/build/
-backend/.env
 backend/npm-debug.log*
 backend/yarn-debug.log*
 backend/yarn-error.log*
@@ -35,3 +46,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Cópias soltas, fora do repositório
+frontend/src/logo_VUK*.PNG
+frontend/src/app/components/navbar/navbar.component.spec (1).ts
+frontend/src/app/components/navbar/navbar.component.spec(1).ts

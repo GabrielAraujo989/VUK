@@ -1,0 +1,60 @@
+.back {
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.summary {
+  max-width: 40rem;
+  margin: 1rem 0 2.5rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #d9d3ea;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wide {
+  max-width: 68rem;
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  font-size: 2.25rem;
+  color: #ff2d78;
+}
+
+section p {
+  line-height: 1.7;
+  color: #e6e1f3;
+}
+
+.results {
+  margin: 4rem 0;
+  padding: 2.5rem 0;
+  border-block: 3px solid rgba(255, 255, 255, 0.25);
+
+  strong {
+    display: block;
+    font-size: clamp(3rem, 7vw, 5rem);
+  }
+}
+
+.next {
+  display: block;
+
+  strong {
+    display: block;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+  }
+
+  &:hover strong {
+    color: #ff2d78;
+  }
+}

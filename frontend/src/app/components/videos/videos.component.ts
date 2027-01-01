@@ -1,63 +1,39 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-
-interface Video {
-  id: string;
-  title: string;
-  description: string;
-  tag: string;
-  safeUrl?: SafeResourceUrl;
-}
+import { REELS } from '../../content/demo-content';
 
 @Component({
   selector: 'app-videos',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './videos.component.html',
   styleUrl: './videos.component.scss'
 })
 export class VideosComponent {
-  activeVideo: string | null = null;
-  activeSafeUrl: SafeResourceUrl | null = null;
+  private sanitizer = inject(DomSanitizer);
+  private dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
-  videos: Video[] = [
-    {
-      id: 'X0f5z6vYTK8',
-      title: 'VUK Comunicação — Institucional',
-      description: 'Conheça a VUK Comunicação, nossa história, valores e como transformamos marcas em experiências inesquecíveis.',
-      tag: 'Institucional',
-    },
-    {
-      id: 'oqH_wN4M3HM',
-      title: 'VUK em Ação',
-      description: 'Veja nossa equipe criativa trabalhando e os resultados que entregamos para nossos clientes.',
-      tag: 'Portfólio',
-    },
+  readonly reels = REELS;
+  readonly videos = [
+    { id: 'X0f5z6vYTK8', title: 'VUK Comunicação — Institucional' },
+    { id: 'oqH_wN4M3HM', title: 'VUK em Ação' },
   ];
+  readonly active = signal<{ title: string; url: SafeResourceUrl } | null>(null);
 
-  constructor(private sanitizer: DomSanitizer) {
-    this.videos = this.videos.map(v => ({
-      ...v,
-      safeUrl: this.sanitizer.bypassSecurityTrustResourceUrl(
-        `https://www.youtube.com/embed/${v.id}?rel=0&modestbranding=1&color=white&autoplay=1`
-      )
-    }));
+  open(video: { id: string; title: string }) {
+    this.active.set({
+      title: video.title,
+      url: this.sanitizer.bypassSecurityTrustResourceUrl(
+        `https://www.youtube-nocookie.com/embed/${video.id}?rel=0&autoplay=1`,
+      ),
+    });
+    this.dialog().nativeElement.showModal();
   }
 
-  openVideo(id: string) {
-    this.activeVideo = id;
-    this.activeSafeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-      `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&color=white&autoplay=1`
-    );
+  close() {
+    this.dialog().nativeElement.close();
   }
 
-  closeVideo() {
-    this.activeVideo = null;
-    this.activeSafeUrl = null;
-  }
-
-  getThumb(id: string): string {
-    return `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+  thumb(id: string): string {
+    return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
   }
 }

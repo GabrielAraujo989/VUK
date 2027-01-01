@@ -1,0 +1,51 @@
+@if (item(); as current) {
+  <article class="container mx-auto px-5 pt-32 pb-24">
+    <a href="#/" class="back" (click)="nav.goTo('trabalhos', $event)">← Todos os trabalhos</a>
+
+    <p class="eyebrow mt-10">{{ current.client }} · {{ current.category }}</p>
+    <h1 class="display section-title">{{ current.campaign }}</h1>
+    <p class="summary">{{ current.summary }}</p>
+
+    <img class="wide" [src]="'media/cases/' + current.slug + '-capa.webp'" [alt]="current.alt.cover" width="1600" height="1200" />
+
+    <div class="grid gap-10 md:grid-cols-3 my-16">
+      <section>
+        <h2 class="display">Desafio</h2>
+        <p>{{ current.challenge }}</p>
+      </section>
+      <section>
+        <h2 class="display">Ideia</h2>
+        <p>{{ current.idea }}</p>
+      </section>
+      <section>
+        <h2 class="display">Solução</h2>
+        <p>{{ current.solution }}</p>
+      </section>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-[1.6fr_1fr] items-start">
+      <img [src]="'media/cases/' + current.slug + '-peca-1.webp'" [alt]="current.alt.piece1" width="1600" height="1000" loading="lazy" />
+      <img [src]="'media/cases/' + current.slug + '-peca-2.webp'" [alt]="current.alt.piece2" width="1200" height="1500" loading="lazy" />
+    </div>
+
+    <section class="results">
+      <h2 class="display">Resultado</h2>
+      <ul class="grid gap-8 sm:grid-cols-3">
+        @for (result of current.results; track result.label) {
+          <li><strong class="display">{{ result.value }}</strong> {{ result.label }}</li>
+        }
+      </ul>
+      <p class="note">Case e resultados fictícios, criados para esta apresentação.</p>
+    </section>
+
+    <a class="next" [routerLink]="['/trabalhos', next().slug]">
+      <span>Próximo case</span>
+      <strong class="display">{{ next().client }} →</strong>
+    </a>
+  </article>
+} @else {
+  <div class="container mx-auto px-5 pt-40 pb-24">
+    <h1 class="display section-title">Case não encontrado.</h1>
+    <a href="#/" class="btn btn-hot mt-8" (click)="nav.goTo('trabalhos', $event)">Ver trabalhos</a>
+  </div>
+}

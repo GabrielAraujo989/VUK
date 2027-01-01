@@ -2,129 +2,183 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
-
 @layer base {
-  * {
-    scroll-behavior: smooth;
-    box-sizing: border-box;
-  }
-
   body {
-    @apply bg-vuk-dark-900 text-white antialiased;
+    @apply bg-vuk-ink text-vuk-paper font-sans antialiased;
     overflow-x: hidden;
   }
 
+  section[id],
+  main {
+    scroll-margin-top: 72px;
+  }
+
+  // Recebem foco só por script (menu e "pular para o conteúdo").
+  section[tabindex='-1']:focus,
+  main:focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .on-paper :focus-visible {
+    outline-color: #08060d;
+  }
+
   ::selection {
-    background: rgba(139, 92, 246, 0.4);
-    color: white;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #020617;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, #8b5cf6, #ec4899);
-    border-radius: 10px;
+    background: #ff2d78;
+    color: #08060d;
   }
 }
 
-@layer utilities {
-  .animate-fade-in {
-    animation: fade-in 0.8s ease-out both;
+@layer components {
+  .display {
+    @apply font-display uppercase;
+    font-weight: 400;
+    line-height: 1.04;
   }
 
-  .animate-fade-in-down {
-    animation: fade-in-down 0.9s ease-out both;
+  .section-title {
+    font-size: clamp(3rem, 8vw, 6.5rem);
   }
 
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+  // Marca das "garras" antes de cada rótulo de seção.
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    &::before {
+      content: '';
+      width: 2.25rem;
+      height: 0.9rem;
+      background: repeating-linear-gradient(115deg, #ff2d78 0 5px, transparent 5px 11px);
+    }
   }
 
-  .animate-float-reverse {
-    animation: float-reverse 7s ease-in-out infinite;
+  .note {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    opacity: 0.75;
   }
 
-  .animate-blink {
-    animation: blink 1s step-end infinite;
+  .on-paper {
+    @apply bg-vuk-paper text-vuk-ink;
   }
 
-  .animate-spin-slow {
-    animation: spin-slow 20s linear infinite;
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.75rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
-  .animate-slide-diagonal {
-    animation: slide-diagonal 8s linear infinite;
+  .btn-small {
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.8125rem;
   }
 
-  .animate-wave-slow {
-    animation: wave-slow 8s ease-in-out infinite;
+  // Fundo inclinado em pseudo-elemento, para o contorno de foco continuar visível.
+  .btn-hot {
+    color: #08060d;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: #ff2d78;
+      transform: skewX(-12deg);
+      transition: background-color 0.2s ease;
+    }
+
+    &:hover::before {
+      background: #fff;
+    }
   }
 
-  .animate-gradient {
-    animation: gradient 4s ease-in-out infinite;
+  // Verde do WhatsApp com texto escuro, para o contraste.
+  .btn-whats {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #08060d;
+    background: #25d366;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: #fff;
+    }
+  }
+
+  .btn-line {
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: #fff;
+      color: #08060d;
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -10rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    font-weight: 800;
+    background: #fff;
+    color: #08060d;
+
+    &:focus {
+      top: 1rem;
+    }
+  }
+
+  .rise {
+    animation: rise 0.7s ease-out both;
   }
 }
 
-/* Scroll reveal - elementos ocultos até animarem */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-
-  &.visible {
-    opacity: 1;
-    transform: translateY(0);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
 }
 
-/* Keyframes globais */
-@keyframes fade-in {
-  0% { opacity: 0; transform: translateY(30px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fade-in-down {
-  0% { opacity: 0; transform: translateY(-30px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-15px) rotate(1deg); }
-  66% { transform: translateY(-8px) rotate(-1deg); }
-}
-
-@keyframes float-reverse {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(15px); }
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-@keyframes spin-slow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes slide-diagonal {
-  0% { transform: translateX(-100%) rotate(45deg); }
-  100% { transform: translateX(200%) rotate(45deg); }
-}
-
-@keyframes wave-slow {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.1) rotate(5deg); }
-}
-
-@keyframes gradient {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

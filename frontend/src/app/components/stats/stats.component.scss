@@ -1,3 +1,59 @@
-.wolf-watermark {
-  filter: brightness(0) invert(1);
+.clients {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 3rem;
+
+  img {
+    width: 100%;
+    height: auto;
+    // Os logos são brancos; aqui aparecem em preto sobre o fundo claro.
+    filter: brightness(0);
+    opacity: 0.8;
+  }
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin: 3rem 0;
+  padding: 2.5rem 0;
+  border-block: 3px solid #08060d;
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    color: #5b21b6;
+  }
+}
+
+.quote {
+  height: 100%;
+  padding: 2rem;
+  background: #fff;
+  border-left: 8px solid #7c3aed;
+
+  blockquote {
+    margin-bottom: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  strong {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  .clients { grid-template-columns: repeat(6, 1fr); }
+  .numbers { grid-template-columns: repeat(4, 1fr); }
 }
